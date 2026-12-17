@@ -43,7 +43,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
       <section
         ref={sectionRef}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full overflow-x-clip bg-sand/35 border-t border-b border-ink/[0.06] px-6 sm:px-10 lg:px-16 xl:px-24 pt-14 pb-28"
+        className="relative w-full overflow-x-clip bg-sand/35 border-t border-b border-ink/6 px-6 sm:px-10 lg:px-16 xl:px-24 pt-14 pb-28"
       >
         {/* Lágy zsálya és meleg homok fényudvar a szekcióban */}
         <div
@@ -54,7 +54,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
         {/* Oldalsó iránytű — fix top értékkel a szekció tetejétől, mozdulatlanul */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden lg:block absolute -right-24 xl:-right-12 top-[340px] w-[560px] h-[560px] xl:w-[640px] xl:h-[640px] z-0"
+          className="pointer-events-none select-none hidden lg:block absolute -right-24 xl:-right-12 top-85 w-140 h-140 xl:w-160 xl:h-160 z-0"
         >
           <svg
             viewBox="0 0 600 600"
@@ -76,7 +76,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
               stroke="currentColor"
               strokeWidth="1"
               strokeDasharray="3 7"
-              className="text-ink/[0.18]"
+              className="text-ink/18"
             />
             <circle
               cx="300"
@@ -100,7 +100,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
                   y2={48 + len}
                   stroke="currentColor"
                   strokeWidth={isMajor ? "1.45" : "0.95"}
-                  className={isMajor ? "text-sage-dark/50" : "text-ink/[0.18]"}
+                  className={isMajor ? "text-sage-dark/50" : "text-ink/18"}
                   transform={`rotate(${angle} 300 300)`}
                 />
               );
@@ -123,7 +123,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
               stroke="currentColor"
               strokeWidth="0.9"
               fill="none"
-              className="text-ink/[0.15]"
+              className="text-ink/15"
             />
 
             <text
@@ -166,7 +166,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
           <motion.span
             style={{ x: watermarkX }}
             aria-hidden="true"
-            className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/[0.045] whitespace-nowrap block -mb-8 sm:-mb-12 lg:-mb-16 xl:-mb-20"
+            className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/4.5 whitespace-nowrap block -mb-8 sm:-mb-12 lg:-mb-16 xl:-mb-20"
           >
             Top destinations
           </motion.span>
@@ -220,7 +220,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
                 >
                   <div
                     className={`relative w-full overflow-hidden bg-cream-dark transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isFeatured ? "aspect-[5/4]" : "aspect-[4/5]"
+                      isFeatured ? "aspect-5/4" : "aspect-4/5"
                     }`}
                   >
                     {imageUrl && (

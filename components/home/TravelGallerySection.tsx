@@ -135,14 +135,14 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
     <MotionConfig reducedMotion="user">
       <section
         ref={sectionRef}
-        className="relative w-full overflow-x-clip bg-sand/25 border-t border-ink/[0.06] px-4 sm:px-8 lg:px-12 xl:px-16 py-24 sm:py-32"
+        className="relative w-full overflow-x-clip bg-sand/25 border-t border-ink/6 px-4 sm:px-8 lg:px-12 xl:px-16 py-24 sm:py-32"
       >
         {/* Hatalmas háttér shadow / secondary vízjel + óriás főcím */}
         <div className="relative text-center mb-14 sm:mb-16">
           <motion.span
             style={{ x: watermarkShiftX }}
             aria-hidden="true"
-            className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/[0.05] whitespace-nowrap block -mb-9 sm:-mb-14 lg:-mb-20 xl:-mb-24"
+            className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/5 whitespace-nowrap block -mb-9 sm:-mb-14 lg:-mb-20 xl:-mb-24"
           >
             World&apos;s discover
           </motion.span>
@@ -171,7 +171,7 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
                 type="button"
                 onClick={() => openLightbox(lightboxIdx)}
                 aria-label={`Open photo: ${item.altText}`}
-                className="group relative block aspect-[5/4] lg:aspect-[4/3.6] w-full overflow-hidden bg-cream-dark text-left cursor-zoom-in focus:outline-none"
+                className="group relative block aspect-5/4 lg:aspect-[4/3.6] w-full overflow-hidden bg-cream-dark text-left cursor-zoom-in focus:outline-none"
               >
                 <Image
                   src={item.thumbUrl}

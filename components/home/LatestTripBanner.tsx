@@ -117,7 +117,7 @@ export function LatestTripBanner({ trip, fallbackPost }: LatestTripBannerProps) 
                 whileInView={{ pathLength: 1, opacity: 1 }}
                 viewport={{ once: false, amount: 0.6 }}
                 transition={{ duration: 3.2, delay: 0.3, ease: easeRouteDraw }}
-                className="text-ink/[0.13]"
+                className="text-ink/13"
               />
             </svg>
           </div>
@@ -137,7 +137,7 @@ export function LatestTripBanner({ trip, fallbackPost }: LatestTripBannerProps) 
             <motion.span
               style={{ x: watermarkShiftX }}
               aria-hidden="true"
-              className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/[0.05] whitespace-nowrap block -mb-8 sm:-mb-12 lg:-mb-16 xl:-mb-20"
+              className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/5 whitespace-nowrap block -mb-8 sm:-mb-12 lg:-mb-16 xl:-mb-20"
             >
               Latest Trip
             </motion.span>
@@ -179,11 +179,11 @@ export function LatestTripBanner({ trip, fallbackPost }: LatestTripBannerProps) 
             >
               <Link
                 href={`/posts/${activeTrip.slug}`}
-                className="group relative block aspect-[16/9] w-full overflow-hidden bg-cream-dark"
+                className="group relative block aspect-video w-full overflow-hidden bg-cream-dark"
               >
                 <motion.div
                   style={{ y: photoParallaxY }}
-                  className="relative w-full h-[110%] -top-[5%]"
+                  className="relative w-full h-[110%] top-[-5%]"
                 >
                   {imageUrl ? (
                     <Image
