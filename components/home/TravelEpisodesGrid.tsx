@@ -88,10 +88,10 @@ export function TravelEpisodesGrid({ posts }: TravelEpisodesGridProps) {
           className="pointer-events-none select-none absolute inset-0 bg-[radial-gradient(circle_at_15%_30%,rgba(230,221,214,0.38),transparent_50%),radial-gradient(circle_at_88%_72%,rgba(184,196,184,0.24),transparent_52%)] z-0"
         />
 
-{/* Görgetésre kirajzolódó függőleges útvonal-szál + haladó jelzőpont */}
+        {/* Görgetésre kirajzolódó függőleges útvonal-szál + haladó jelzőpont */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden lg:block absolute left-1/2 top-[430px] xl:top-[470px] bottom-28 -translate-x-1/2 w-px bg-ink/[0.08] z-0"
+          className="pointer-events-none select-none hidden lg:block absolute left-1/2 top-107.5 xl:top-117.5 bottom-28 -translate-x-1/2 w-px bg-ink/8 z-0"
         >
           <motion.div
             style={{ scaleY: routeLineScaleY, transformOrigin: "top" }}
@@ -113,7 +113,7 @@ export function TravelEpisodesGrid({ posts }: TravelEpisodesGridProps) {
           <motion.span
             style={{ y: watermarkShiftY }}
             aria-hidden="true"
-            className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/[0.05] whitespace-nowrap block -mb-9 sm:-mb-14 lg:-mb-20 xl:-mb-24"
+            className="pointer-events-none select-none font-editorial italic text-7xl sm:text-9xl lg:text-[150px] xl:text-[184px] leading-[0.88] text-ink/5 whitespace-nowrap block -mb-9 sm:-mb-14 lg:-mb-20 xl:-mb-24"
           >
             Field Notes
           </motion.span>
@@ -184,7 +184,7 @@ export function TravelEpisodesGrid({ posts }: TravelEpisodesGridProps) {
                       className={`hidden sm:block absolute inset-0 translate-x-3 translate-y-3 ${accent.mat} transition-transform duration-500 ease-out group-hover:translate-x-4 group-hover:translate-y-4`}
                     />
 
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream-dark">
+                    <div className="relative aspect-4/3 w-full overflow-hidden bg-cream-dark">
                       {imageUrl ? (
                         <Image
                           src={imageUrl}
@@ -201,7 +201,7 @@ export function TravelEpisodesGrid({ posts }: TravelEpisodesGridProps) {
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-cream/35 to-transparent transition-all duration-700 ease-out group-hover:left-[150%]"
+                        className="pointer-events-none absolute inset-y-0 -left-full w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-cream/35 to-transparent transition-all duration-700 ease-out group-hover:left-[150%]"
                       />
 
                       <div

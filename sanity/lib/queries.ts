@@ -43,10 +43,14 @@ export const allPostsQuery = groq`
     publishedAt,
     mainImage,
     excerpt,
+    routeOverview,
     youtubeUrl,
     featuredLatestTrip,
     cardAccentColor,
-    trailStats
+    trailStats,
+    body,
+    gallery,
+    fieldRating,
   }
 `
 
@@ -83,6 +87,23 @@ export const postBySlugQuery = groq`
     youtubeUrl,
     trailStats,
     body,
-    gallery
+    gallery,
+    fieldRating,
   }
 `
+
+export const aboutPageQuery = groq`*[_type == "aboutPage"][0] {
+  kicker,
+  title,
+  introParagraphs,
+  mainImage,
+  sideImage,
+  accentImage,
+  nextKicker,
+  nextTitle,
+  nextIntro,
+  highlights,
+  nextImage,
+  galleryTitle,
+  gallery
+}`;

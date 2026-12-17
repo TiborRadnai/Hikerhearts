@@ -50,12 +50,12 @@ export function InstagramRebirthSection({
           <motion.div
             style={{ y: markY }}
             aria-hidden="true"
-            className="pointer-events-none select-none hidden md:flex items-center justify-center absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 w-[320px] h-[320px] lg:w-[370px] lg:h-[370px] z-0"
+            className="pointer-events-none select-none hidden md:flex items-center justify-center absolute right-8 lg:right-14 top-1/2 -translate-y-1/2 w-[320px] h-80 lg:w-92.5 lg:h-92.5 z-0"
           >
             <svg
               viewBox="0 0 320 320"
               fill="none"
-              className="w-full h-full text-sage-dark/[0.085]"
+              className="w-full h-full text-sage-dark/8.5"
             >
               <rect
                 x="32"

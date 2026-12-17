@@ -53,26 +53,22 @@ export function Footer({ youtubeUrl, instagramUrl }: FooterProps) {
                 </p>
                 <ul className="mt-3.5 space-y-2.5 text-xs uppercase tracking-[0.18em] text-ink/80">
                   <li>
-                    <Link
-                      href="/hiking"
-                      className="hover:text-ink transition-colors"
-                    >
+                    <Link href="/journal" className="hover:text-ink transition-colors">
+                      All Stories
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/hiking" className="hover:text-ink transition-colors">
                       Hiking
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/city-walks"
-                      className="hover:text-ink transition-colors"
-                    >
+                    <Link href="/city-walks" className="hover:text-ink transition-colors">
                       City Walks
                     </Link>
                   </li>
                   <li>
-                    <Link
-                      href="/destinations"
-                      className="hover:text-ink transition-colors"
-                    >
+                    <Link href="/destinations" className="hover:text-ink transition-colors">
                       Destinations
                     </Link>
                   </li>

@@ -45,6 +45,14 @@ export interface Post {
   trailStats?: TrailStats
   body?: unknown[]
   gallery?: SanityImage[]
+  routeOverview?: string;
+  fieldRating?: {
+    views?: number;
+    crowd?: number;
+    condition?: number;
+    overall?: number;
+    note?: string;
+  };
 }
 
 export interface SiteSettings {
@@ -60,4 +68,29 @@ export interface SiteSettings {
   instagramUrl?: string
   instagramFollowers?: number | null;
   instagramPosts?: number | null;
+}
+
+export interface SanityImageField {
+  _type?: "image";
+  asset?: {
+    _ref?: string;
+    _type?: "reference";
+  };
+  alt?: string;
+}
+
+export interface AboutPage {
+  kicker?: string;
+  title?: string;
+  introParagraphs?: string[];
+  mainImage?: SanityImageField;
+  sideImage?: SanityImageField;
+  accentImage?: SanityImageField;
+  nextKicker?: string;
+  nextTitle?: string;
+  nextIntro?: string;
+  highlights?: string[];
+  nextImage?: SanityImageField;
+  galleryTitle?: string;
+  gallery?: SanityImageField[];
 }

@@ -73,17 +73,17 @@ export function EditorialHero({ settings, fallbackPost }: EditorialHeroProps) {
       {/* Magazin-címlap keretvonalak */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-6 sm:inset-x-10 lg:inset-x-16 xl:inset-x-24 top-2 bottom-4 border-t border-b border-ink/[0.08] z-0"
+        className="pointer-events-none select-none absolute inset-x-6 sm:inset-x-10 lg:inset-x-16 xl:inset-x-24 top-2 bottom-4 border-t border-b border-ink/8 z-0"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none hidden md:block absolute top-2 bottom-4 left-[44%] w-px bg-ink/[0.06] z-0"
+        className="pointer-events-none select-none hidden md:block absolute top-2 bottom-4 left-[44%] w-px bg-ink/6 z-0"
       />
 
       {/* Átívelő élő hullámvonalak a háttérben */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[340px] sm:h-[420px] z-0 overflow-hidden"
+        className="pointer-events-none select-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-85 sm:h-105 z-0 overflow-hidden"
       >
         <motion.svg
           style={{
@@ -94,7 +94,7 @@ export function EditorialHero({ settings, fallbackPost }: EditorialHeroProps) {
           viewBox="0 0 1440 360"
           fill="none"
           preserveAspectRatio="none"
-          className="w-[106%] -ml-[3%] h-full"
+          className="w-[106%] ml-[-3%] h-full"
         >
           <motion.path
             d="M-40 235 C 200 85, 440 305, 740 175 C 1030 45, 1250 265, 1480 135"
@@ -116,7 +116,7 @@ export function EditorialHero({ settings, fallbackPost }: EditorialHeroProps) {
           viewBox="0 0 1440 360"
           fill="none"
           preserveAspectRatio="none"
-          className="w-[106%] -ml-[3%] h-full absolute inset-0"
+          className="w-[106%] ml-[-3%] h-full absolute inset-0"
         >
           <motion.path
             d="M-40 160 C 260 285, 520 70, 820 215 C 1100 335, 1290 115, 1480 220"
@@ -148,7 +148,7 @@ export function EditorialHero({ settings, fallbackPost }: EditorialHeroProps) {
               className="absolute inset-0 bg-sand/90 transition-transform duration-500 ease-out group-hover:translate-x-5 group-hover:translate-y-5"
             />
 
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream-dark">
+            <div className="relative aspect-4/5 w-full overflow-hidden bg-cream-dark">
               {heroImageUrl ? (
                 <Image
                   src={heroImageUrl}
@@ -181,7 +181,7 @@ export function EditorialHero({ settings, fallbackPost }: EditorialHeroProps) {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.08, ease: easeEditorial }}
-            className="pointer-events-none select-none font-editorial italic text-[170px] sm:text-[230px] lg:text-[290px] xl:text-[330px] leading-[0.82] text-ink/[0.045] -top-12 sm:-top-16 right-4 md:-left-2 lg:left-2 absolute z-0"
+            className="pointer-events-none select-none font-editorial italic text-[170px] sm:text-[230px] lg:text-[290px] xl:text-[330px] leading-[0.82] text-ink/4.5 -top-12 sm:-top-16 right-4 md:-left-2 lg:left-2 absolute z-0"
           >
             H
           </motion.span>
