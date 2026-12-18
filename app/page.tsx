@@ -36,7 +36,10 @@ export default async function HomePage() {
       <RoadNotesSection posts={safePosts} />
       <LatestTripBanner trip={latestTrip} fallbackPost={safePosts[0]} />
       <TravelEpisodesGrid posts={safePosts} />
-      <TravelGallerySection posts={safePosts} />
+      <TravelGallerySection
+        posts={safePosts}
+        galleryStrip={settings?.galleryStrip}
+      />
       <InstagramRebirthSection
         instagramUrl={settings?.instagramUrl ?? undefined}
         followersCount={settings?.instagramFollowers ?? undefined}

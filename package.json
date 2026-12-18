@@ -11,18 +11,23 @@
   "dependencies": {
     "@portabletext/react": "^8.0.2",
     "@sanity/image-url": "^2.2.0",
+    "d3-geo": "^3.1.2",
     "framer-motion": "^15.0.3",
     "next": "16.5.2",
     "next-sanity": "^13.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "styled-components": "^6.7.0"
+    "styled-components": "^6.7.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/topojson-client": "^3.1.5",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
     "tailwindcss": "4.3.3",

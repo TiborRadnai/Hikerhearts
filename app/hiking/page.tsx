@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { client } from "@/sanity/lib/client";
@@ -32,6 +33,10 @@ export const metadata: Metadata = {
   },
 };
 
+interface HikingPageProps {
+  searchParams: Promise<{ destination?: string }>;
+}
+
 async function getHikingPosts() {
   "use cache";
   cacheLife("minutes");
@@ -41,17 +46,34 @@ async function getHikingPosts() {
   return (posts ?? []).filter((post) => post.category === "hiking");
 }
 
-export default async function HikingPage() {
-  const posts = await getHikingPosts();
+async function HikingPageContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ destination?: string }>;
+}) {
+  const [{ destination }, posts] = await Promise.all([
+    searchParams,
+    getHikingPosts(),
+  ]);
 
   return (
     <RouteDirectoryView
+      key={destination ?? "all"}
       variant="hiking"
       posts={posts}
       eyebrow="Mountain Paths & Ridges"
       title="Hiking"
       watermark="Trails"
       description="Alpine switchbacks, coastal ridge walks, and unhurried days on foot—filter by country and open each full story."
+      initialDestination={destination}
     />
+  );
+}
+
+export default function HikingPage({ searchParams }: HikingPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <HikingPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }

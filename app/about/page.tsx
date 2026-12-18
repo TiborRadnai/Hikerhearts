@@ -56,7 +56,7 @@ export default function AboutPageRoute() {
       fallback={
         <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 xl:px-24 pt-14 pb-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-6 aspect-[5/4] bg-cream-dark animate-pulse rounded-3xl" />
+            <div className="lg:col-span-6 aspect-5/4 bg-cream-dark animate-pulse rounded-3xl" />
             <div className="lg:col-span-6 space-y-4 pt-8">
               <div className="h-4 w-32 bg-ink/8 animate-pulse" />
               <div className="h-12 w-3/4 bg-ink/8 animate-pulse" />

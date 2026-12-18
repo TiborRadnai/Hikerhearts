@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { client } from "@/sanity/lib/client";
@@ -32,6 +33,10 @@ export const metadata: Metadata = {
   },
 };
 
+interface CityWalksPageProps {
+  searchParams: Promise<{ destination?: string }>;
+}
+
 async function getCityWalkPosts() {
   "use cache";
   cacheLife("minutes");
@@ -41,17 +46,34 @@ async function getCityWalkPosts() {
   return (posts ?? []).filter((post) => post.category === "city-walks");
 }
 
-export default async function CityWalksPage() {
-  const posts = await getCityWalkPosts();
+async function CityWalksPageContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ destination?: string }>;
+}) {
+  const [{ destination }, posts] = await Promise.all([
+    searchParams,
+    getCityWalkPosts(),
+  ]);
 
   return (
     <RouteDirectoryView
+      key={destination ?? "all"}
       variant="city-walks"
       posts={posts}
       eyebrow="Slow Streets & Architecture"
       title="City Walks"
       watermark="Streets"
       description="Quiet cobblestone lanes, historic quarters, and scenic neighborhoods—filter by country and open each full story."
+      initialDestination={destination}
     />
+  );
+}
+
+export default function CityWalksPage({ searchParams }: CityWalksPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <CityWalksPageContent searchParams={searchParams} />
+    </Suspense>
   );
 }

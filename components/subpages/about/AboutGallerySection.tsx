@@ -171,7 +171,7 @@ export function AboutGallerySection({ data }: AboutGallerySectionProps) {
                   }
                 }}
                 draggable={false}
-                className="group relative shrink-0 w-[72vw] sm:w-[44vw] md:w-[31vw] lg:w-[25%] aspect-[4/3] overflow-hidden border-r border-ink/10 last:border-r-0 bg-cream-dark cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sage-dark"
+                className="group relative shrink-0 w-[72vw] sm:w-[44vw] md:w-[31vw] lg:w-[25%] aspect-4/3 overflow-hidden border-r border-ink/10 last:border-r-0 bg-cream-dark cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sage-dark"
                 aria-label={`Open gallery image ${idx + 1}`}
               >
                 <Image

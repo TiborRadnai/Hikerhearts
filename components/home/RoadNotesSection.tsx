@@ -186,12 +186,9 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
           {notes.map((post, index) => {
             const isFeatured = index === activeIndex;
 
+            // Stabil URL, hogy hover/fókusz váltáskor ne töltsön újra képet
             const imageUrl = post.mainImage?.asset
-              ? urlFor(post.mainImage)
-                  .width(isFeatured ? 1100 : 750)
-                  .height(isFeatured ? 880 : 960)
-                  .fit("crop")
-                  .url()
+              ? urlFor(post.mainImage).width(1200).height(960).fit("crop").url()
               : null;
 
             const badgeLabel =
@@ -201,16 +198,18 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
             return (
               <motion.article
                 key={post._id}
+                layout="position"
                 onMouseEnter={() => setActiveIndex(index)}
                 onFocus={() => setActiveIndex(index)}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: "some" }}
                 transition={{
+                  layout: { duration: 0.85, ease: easeEditorial },
                   opacity: { duration: 0.75, delay: index * 0.1, ease: easeEditorial },
                   y: { duration: 0.75, delay: index * 0.1, ease: easeEditorial },
                 }}
-                className={`transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] w-full ${
+                className={`w-full ${
                   isFeatured ? "md:col-span-6" : "md:col-span-3"
                 }`}
               >
@@ -218,8 +217,10 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
                   href={`/posts/${post.slug}`}
                   className="group relative block text-left"
                 >
-                  <div
-                    className={`relative w-full overflow-hidden bg-cream-dark transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  <motion.div
+                    layout
+                    transition={{ layout: { duration: 0.85, ease: easeEditorial } }}
+                    className={`relative w-full overflow-hidden bg-cream-dark ${
                       isFeatured ? "aspect-5/4" : "aspect-4/5"
                     }`}
                   >
@@ -228,12 +229,8 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
                         src={imageUrl}
                         alt={post.mainImage?.alt || post.title}
                         fill
-                        sizes={
-                          isFeatured
-                            ? "(max-width: 768px) 100vw, 50vw"
-                            : "(max-width: 768px) 100vw, 25vw"
-                        }
-                        className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.008]"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                       />
                     )}
 
@@ -247,11 +244,11 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
                     <span className="absolute top-3.5 left-4 bg-cream/95 px-3.5 py-1 text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ink shadow-2xs">
                       {badgeLabel}
                     </span>
-                  </div>
+                  </motion.div>
 
                   <div className="mt-4">
                     <h3
-                      className={`font-editorial leading-snug text-ink transition-colors duration-700 group-hover:text-sage-dark ${
+                      className={`font-editorial leading-snug text-ink transition-colors duration-700 ${
                         isFeatured
                           ? "text-2xl sm:text-3xl"
                           : "text-xl sm:text-2xl"
@@ -268,7 +265,7 @@ export function RoadNotesSection({ posts }: RoadNotesSectionProps) {
 
                     <div
                       aria-hidden="true"
-                      className="mt-2.5 h-px w-0 bg-sage-dark/60 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-14"
+                      className="mt-2.5 h-px w-0 bg-sage-dark/60 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:w-14"
                     />
                   </div>
                 </Link>

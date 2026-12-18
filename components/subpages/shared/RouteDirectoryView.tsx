@@ -20,6 +20,7 @@ interface RouteDirectoryViewProps {
   title: string;
   watermark: string;
   description: string;
+  initialDestination?: string;
 }
 
 const variantTheme: Record<
@@ -50,6 +51,10 @@ const variantTheme: Record<
   },
 };
 
+function normalizeKey(value: string) {
+  return value.trim().toLowerCase();
+}
+
 export function RouteDirectoryView({
   variant,
   posts,
@@ -57,11 +62,9 @@ export function RouteDirectoryView({
   title,
   watermark,
   description,
+  initialDestination,
 }: RouteDirectoryViewProps) {
   const theme = variantTheme[variant];
-  const [selectedCountry, setSelectedCountry] = useState<string>("All");
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const listTopRef = useRef<HTMLDivElement>(null);
 
   // Országok dinamikus kigyűjtése a meglévő bejegyzésekből
   const countries = useMemo(() => {
@@ -72,18 +75,60 @@ export function RouteDirectoryView({
         uniqueCountries.add(country);
       }
     });
-    return ["All", ...Array.from(uniqueCountries).sort((a, b) => a.localeCompare(b))];
+    return [
+      "All",
+      ...Array.from(uniqueCountries).sort((a, b) => a.localeCompare(b)),
+    ];
   }, [posts]);
 
-  // Szűrés ország szerint
+  const initialMatch = useMemo(() => {
+    if (!initialDestination) {
+      return { country: "All", destinationSlugOrTitle: null as string | null };
+    }
+    const target = normalizeKey(initialDestination);
+
+    const matchedCountry = countries.find(
+      (c) => c !== "All" && normalizeKey(c) === target
+    );
+    if (matchedCountry) {
+      return { country: matchedCountry, destinationSlugOrTitle: null };
+    }
+
+    return { country: "All", destinationSlugOrTitle: target };
+  }, [countries, initialDestination]);
+
+  const [selectedCountry, setSelectedCountry] = useState<string>(
+    initialMatch.country
+  );
+  const [destinationFilter, setDestinationFilter] = useState<string | null>(
+    initialMatch.destinationSlugOrTitle
+  );
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const listTopRef = useRef<HTMLDivElement>(null);
+
+  // Szűrés desztinációra (ha URL-ből jött) vagy országra
   const filteredPosts = useMemo(() => {
+    if (destinationFilter) {
+      return posts.filter((post) => {
+        const slugMatch =
+          post.destination?.slug &&
+          normalizeKey(post.destination.slug) === destinationFilter;
+        const titleMatch =
+          post.destination?.title &&
+          normalizeKey(post.destination.title) === destinationFilter;
+        return Boolean(slugMatch || titleMatch);
+      });
+    }
     if (selectedCountry === "All") return posts;
     return posts.filter(
       (post) => post.destination?.country?.trim() === selectedCountry
     );
-  }, [posts, selectedCountry]);
+  }, [posts, selectedCountry, destinationFilter]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / ITEMS_PER_PAGE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredPosts.length / ITEMS_PER_PAGE)
+  );
   const safeCurrentPage = Math.min(currentPage, totalPages);
 
   // Aktuális oldal 10 eleme
@@ -93,6 +138,7 @@ export function RouteDirectoryView({
   }, [filteredPosts, safeCurrentPage]);
 
   const handleCountryChange = (country: string) => {
+    setDestinationFilter(null);
     setSelectedCountry(country);
     setCurrentPage(1);
   };
@@ -103,7 +149,7 @@ export function RouteDirectoryView({
     listTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const shapeTone = variant === "hiking" ? "sage" : "sand";
+  const hasActiveFilter = selectedCountry !== "All" || Boolean(destinationFilter);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -130,8 +176,7 @@ export function RouteDirectoryView({
         </div>
 
         <section className="relative w-full max-w-7xl mx-auto mt-6">
-          <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col justify-between py-6">
-          </div>
+          <div className="pointer-events-none absolute inset-0 -z-10 flex flex-col justify-between py-6" />
 
           {paginatedPosts.length === 0 ? (
             <div className="border border-ink/10 bg-sand/30 px-8 py-16 text-center mt-8">
@@ -139,7 +184,7 @@ export function RouteDirectoryView({
                 {theme.emptyTitle}
               </p>
               <p className="mt-2 text-sm text-muted">{theme.emptyDescription}</p>
-              {selectedCountry !== "All" && (
+              {hasActiveFilter && (
                 <button
                   type="button"
                   onClick={() => handleCountryChange("All")}

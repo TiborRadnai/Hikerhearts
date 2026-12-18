@@ -19,7 +19,8 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/*": ["./*"],
+      "@/sanity-types": ["./types/sanity.ts"]
     }
   },
   "include": [

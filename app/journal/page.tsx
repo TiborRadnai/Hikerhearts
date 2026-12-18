@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { client } from "@/sanity/lib/client";
@@ -32,6 +33,10 @@ export const metadata: Metadata = {
   },
 };
 
+interface JournalPageProps {
+  searchParams: Promise<{ destination?: string }>;
+}
+
 async function getAllJournalPosts() {
   "use cache";
   cacheLife("minutes");
@@ -41,8 +46,28 @@ async function getAllJournalPosts() {
   return posts ?? [];
 }
 
-export default async function JournalPage() {
-  const posts = await getAllJournalPosts();
+async function JournalPageContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ destination?: string }>;
+}) {
+  const [{ destination }, posts] = await Promise.all([
+    searchParams,
+    getAllJournalPosts(),
+  ]);
 
-  return <JournalArchiveView posts={posts} />;
+  return (
+    <JournalArchiveView
+      posts={posts}
+      initialDestination={destination}
+    />
+  );
+}
+
+export default function JournalPage({ searchParams }: JournalPageProps) {
+  return (
+    <Suspense fallback={null}>
+      <JournalPageContent searchParams={searchParams} />
+    </Suspense>
+  );
 }
