@@ -46,7 +46,7 @@ export function AboutHeroCollage({ data }: AboutHeroCollageProps) {
             style={{ y: imageY }}
             className="lg:col-span-6"
           >
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream-dark">
+            <div className="relative aspect-4/5 w-full overflow-hidden bg-cream-dark">
               <Image
                 src={mainUrl}
                 alt={data.mainImage?.alt || data.title || "Tibor and Zsófi"}

@@ -78,7 +78,7 @@ export function AboutJourneyMoments({ data }: AboutJourneyMomentsProps) {
             style={{ y: sideY }}
             className="lg:col-span-5"
           >
-            <div className="relative aspect-[3/4] w-full overflow-hidden bg-cream-dark">
+            <div className="relative aspect-3/4 w-full overflow-hidden bg-cream-dark">
               <Image
                 src={sideUrl}
                 alt={data.sideImage?.alt || "Oberstaufen view"}
@@ -108,7 +108,7 @@ export function AboutJourneyMoments({ data }: AboutJourneyMomentsProps) {
             style={{ y: accentY }}
             className="lg:col-span-7 lg:pt-28"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream-dark">
+            <div className="relative aspect-16/10 w-full overflow-hidden bg-cream-dark">
               <Image
                 src={accentUrl}
                 alt={data.accentImage?.alt || "Departure view"}

@@ -26,3 +26,8 @@ body {
 h1, h2, h3, .font-editorial {
   font-family: var(--font-serif);
 }
+
+body[data-lightbox-open="true"] [aria-label*="top" i],
+body[data-lightbox-open="true"] [data-back-to-top] {
+  display: none !important;
+}

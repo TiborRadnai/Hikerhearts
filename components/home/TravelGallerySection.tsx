@@ -9,11 +9,12 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import type { Post } from "@/types/sanity";
+import type { Post, SanityImage } from "@/types/sanity";
 import { urlFor } from "@/sanity/lib/image";
 
 interface TravelGallerySectionProps {
   posts: Post[];
+  galleryStrip?: SanityImage[];
 }
 
 interface GalleryItem {
@@ -22,16 +23,18 @@ interface GalleryItem {
   caption: string;
   altText: string;
   thumbUrl: string;
-  fullUrl: string;
+  lightboxUrl: string;
 }
 
 const easeEditorial = [0.22, 1, 0.36, 1] as const;
 
-export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
+export function TravelGallerySection({
+  posts,
+  galleryStrip,
+}: TravelGallerySectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [stripOffset, setStripOffset] = useState(0);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const [isZoomed, setIsZoomed] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -41,6 +44,24 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
   const watermarkShiftX = useTransform(scrollYProgress, [0, 1], [-48, 48]);
 
   const allItems: GalleryItem[] = useMemo(() => {
+    const stripImages = (galleryStrip ?? []).filter((img) => img?.asset);
+
+    if (stripImages.length > 0) {
+      return stripImages.map((img, idx) => {
+        const captionText = img.caption?.trim() || "";
+        const altText = img.alt?.trim() || "";
+
+        return {
+          id: img.asset?._ref || `strip-${idx}`,
+          title: captionText || altText || `Gallery ${idx + 1}`,
+          caption: captionText || altText || "Gallery",
+          altText: altText || captionText || "Travel photo",
+          thumbUrl: urlFor(img).width(1000).height(800).fit("crop").url(),
+          lightboxUrl: urlFor(img).width(1600).quality(85).url(),
+        };
+      });
+    }
+
     return posts
       .filter((p) => p.mainImage?.asset)
       .map((p) => ({
@@ -51,9 +72,9 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
           (p.category === "city-walks" ? "City Walk" : "Hiking"),
         altText: p.mainImage?.alt?.trim() || p.title,
         thumbUrl: urlFor(p.mainImage!).width(1000).height(800).fit("crop").url(),
-        fullUrl: urlFor(p.mainImage!).width(2400).quality(92).url(),
+        lightboxUrl: urlFor(p.mainImage!).width(1600).quality(85).url(),
       }));
-  }, [posts]);
+  }, [galleryStrip, posts]);
 
   const visibleFour = useMemo(() => {
     if (!allItems.length) return [];
@@ -82,18 +103,15 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
   };
 
   const openLightbox = (index: number) => {
-    setIsZoomed(false);
     setLightboxIndex(index);
   };
 
   const closeLightbox = useCallback(() => {
-    setIsZoomed(false);
     setLightboxIndex(null);
   }, []);
 
   const handleLightboxPrev = useCallback(() => {
     if (!allItems.length) return;
-    setIsZoomed(false);
     setLightboxIndex((prev) =>
       prev === null ? 0 : (prev - 1 + allItems.length) % allItems.length
     );
@@ -101,7 +119,6 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
 
   const handleLightboxNext = useCallback(() => {
     if (!allItems.length) return;
-    setIsZoomed(false);
     setLightboxIndex((prev) =>
       prev === null ? 0 : (prev + 1) % allItems.length
     );
@@ -112,6 +129,7 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.dataset.lightboxOpen = "true";
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeLightbox();
@@ -122,6 +140,7 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
+      delete document.body.dataset.lightboxOpen;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [lightboxIndex, closeLightbox, handleLightboxPrev, handleLightboxNext]);
@@ -137,7 +156,6 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
         ref={sectionRef}
         className="relative w-full overflow-x-clip bg-sand/25 border-t border-ink/6 px-4 sm:px-8 lg:px-12 xl:px-16 py-24 sm:py-32"
       >
-        {/* Hatalmas háttér shadow / secondary vízjel + óriás főcím */}
         <div className="relative text-center mb-14 sm:mb-16">
           <motion.span
             style={{ x: watermarkShiftX }}
@@ -162,7 +180,6 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
           </p>
         </div>
 
-        {/* 4 nagyobb, összeérő (gap-0) kép */}
         <div className="relative max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 overflow-hidden shadow-xs">
             {visibleFour.map(({ item, lightboxIdx }, idx) => (
@@ -198,7 +215,6 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
             ))}
           </div>
 
-          {/* Lapozó vezérlők */}
           <div className="mt-7 flex items-center justify-between gap-4">
             <span className="text-[11px] uppercase tracking-[0.2em] text-muted">
               Click any photo to enlarge · {allItems.length} photos in archive
@@ -225,7 +241,6 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
           </div>
         </div>
 
-        {/* Lightbox: az összes kép végiglapozható, alt szöveg alatta, full méretű nagyítás, félrekattintásra zár */}
         <AnimatePresence>
           {activeLightboxItem && lightboxIndex !== null && (
             <motion.div
@@ -238,7 +253,7 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
               role="dialog"
               aria-modal="true"
               aria-label={activeLightboxItem.altText}
-              className="fixed inset-0 z-50 bg-ink/90 backdrop-blur-xs flex flex-col justify-between p-4 sm:p-8"
+              className="fixed inset-0 z-70 bg-ink/90 backdrop-blur-xs flex flex-col justify-between p-4 sm:p-8"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
@@ -249,31 +264,19 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
                   {activeLightboxItem.caption}
                 </span>
 
-                <div className="flex items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setIsZoomed((z) => !z)}
-                    className="px-3.5 py-2 border border-cream/30 bg-ink/60 text-cream text-[10px] sm:text-[11px] uppercase tracking-[0.2em] hover:border-cream hover:bg-cream hover:text-ink transition-colors cursor-pointer"
-                  >
-                    {isZoomed ? "Fit to Screen" : "Full Size 100%"}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={closeLightbox}
-                    aria-label="Close lightbox"
-                    className="w-10 h-10 border border-cream/30 bg-ink/60 text-cream text-base flex items-center justify-center hover:border-cream hover:bg-cream hover:text-ink transition-colors cursor-pointer"
-                  >
-                    ✕
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Close lightbox"
+                  className="w-10 h-10 border border-cream/30 bg-ink/60 text-cream text-base flex items-center justify-center hover:border-cream hover:bg-cream hover:text-ink transition-colors cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
 
               <div
                 onClick={closeLightbox}
-                className={`relative flex-1 my-4 flex items-center justify-center ${
-                  isZoomed ? "overflow-auto items-start" : "overflow-hidden"
-                }`}
+                className="relative flex-1 my-4 flex items-center justify-center overflow-hidden"
               >
                 <button
                   type="button"
@@ -293,25 +296,16 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
                   transition={{ duration: 0.28, ease: easeEditorial }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsZoomed((z) => !z);
-                  }}
-                  className={
-                    isZoomed
-                      ? "relative cursor-zoom-out my-auto mx-auto"
-                      : "relative flex items-center justify-center max-w-[90vw] max-h-[72vh] cursor-zoom-in"
-                  }
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative flex items-center justify-center max-w-[90vw] max-h-[72vh]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={activeLightboxItem.fullUrl}
+                    src={activeLightboxItem.lightboxUrl}
                     alt={activeLightboxItem.altText}
-                    className={
-                      isZoomed
-                        ? "w-auto h-auto max-w-none max-h-none shadow-2xl select-none"
-                        : "max-w-[90vw] max-h-[72vh] w-auto h-auto object-contain shadow-2xl select-none"
-                    }
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="max-w-[90vw] max-h-[72vh] w-auto h-auto object-contain shadow-2xl select-none"
                   />
                 </motion.div>
 
@@ -336,7 +330,7 @@ export function TravelGallerySection({ posts }: TravelGallerySectionProps) {
                   {activeLightboxItem.altText}
                 </p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.24em] text-cream/55">
-                  Click image to toggle full size · Click outside or press ESC to close
+                  Click outside or press ESC to close
                 </p>
               </div>
             </motion.div>

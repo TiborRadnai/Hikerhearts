@@ -9,11 +9,49 @@ import { JournalPostCard } from "./JournalPostCard";
 
 interface JournalArchiveViewProps {
   posts: Post[];
+  initialDestination?: string;
 }
 
-export function JournalArchiveView({ posts }: JournalArchiveViewProps) {
+function normalizeDestinationKey(value: string) {
+  return value.trim().toLowerCase();
+}
+
+export function JournalArchiveView({
+  posts,
+  initialDestination,
+}: JournalArchiveViewProps) {
+  const destinations = useMemo(() => {
+    const unique = new Set<string>();
+    posts.forEach((post) => {
+      if (post.destination?.title) {
+        unique.add(post.destination.title);
+      }
+    });
+    return ["All", ...Array.from(unique).sort()];
+  }, [posts]);
+
+  const matchedInitialDestination = useMemo(() => {
+    if (!initialDestination) return "All";
+    const target = normalizeDestinationKey(initialDestination);
+
+    const byTitle = destinations.find(
+      (d) => d !== "All" && normalizeDestinationKey(d) === target
+    );
+    if (byTitle) return byTitle;
+
+    const bySlug = posts.find(
+      (post) =>
+        post.destination?.slug &&
+        normalizeDestinationKey(post.destination.slug) === target
+    )?.destination?.title;
+
+    return bySlug ?? "All";
+  }, [destinations, initialDestination, posts]);
+
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
-  const [activeDestination, setActiveDestination] = useState<string>("All");
+  const [activeDestination, setActiveDestination] = useState<string>(
+    matchedInitialDestination
+  );
   const timelineRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -26,16 +64,6 @@ export function JournalArchiveView({ posts }: JournalArchiveViewProps) {
     damping: 26,
     restDelta: 0.001,
   });
-
-  const destinations = useMemo(() => {
-    const unique = new Set<string>();
-    posts.forEach((post) => {
-      if (post.destination?.title) {
-        unique.add(post.destination.title);
-      }
-    });
-    return ["All", ...Array.from(unique).sort()];
-  }, [posts]);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => {
@@ -68,10 +96,10 @@ export function JournalArchiveView({ posts }: JournalArchiveViewProps) {
           totalCount={filteredPosts.length}
         />
 
-          <section
-            ref={timelineRef}
-            className="relative w-full max-w-7xl mx-auto mt-14 sm:mt-16"
-          >
+        <section
+          ref={timelineRef}
+          className="relative w-full max-w-7xl mx-auto mt-14 sm:mt-16"
+        >
           {filteredPosts.length === 0 ? (
             <div className="border border-ink/10 bg-sand/30 px-8 py-16 text-center">
               <p className="font-editorial italic text-3xl text-ink">

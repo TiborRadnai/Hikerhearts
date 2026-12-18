@@ -82,7 +82,7 @@ export function AboutWhereToNext({ data }: AboutWhereToNextProps) {
             transition={{ duration: 0.7, delay: 0.1, ease: easeEditorial }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="group relative w-full max-w-[340px] bg-[#fdfcfa] p-4 pb-12 border border-ink/10 shadow-[0_18px_40px_-18px_rgba(30,30,25,0.25)] rotate-[1.5deg] hover:rotate-0 transition-transform duration-500">
+            <div className="group relative w-full max-w-85 bg-[#fdfcfa] p-4 pb-12 border border-ink/10 shadow-[0_18px_40px_-18px_rgba(30,30,25,0.25)] rotate-[1.5deg] hover:rotate-0 transition-transform duration-500">
               {/* Two corner tape strips */}
               <div
                 aria-hidden="true"
@@ -92,7 +92,7 @@ export function AboutWhereToNext({ data }: AboutWhereToNextProps) {
                 aria-hidden="true"
                 className="pointer-events-none absolute -bottom-2.5 -right-4 h-5 w-14 bg-[#dfd5cc]/75 -rotate-12 border border-ink/5"
               />
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream-dark">
+              <div className="relative aspect-4/5 w-full overflow-hidden bg-cream-dark">
                 <Image
                   src={nextImageUrl}
                   alt={data.nextImage?.alt || data.nextTitle || "Next destination"}
